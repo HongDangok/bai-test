@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phiếu Nhập Kho - Mẫu 01-VT</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+    <main class="container">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Biểu mẫu nhập kho</p>
+                <h1 class="title">Phiếu nhập kho</h1>
+                <p class="hero-text">
+                    Giao diện được chia theo từng bước để nhập nhanh hơn, theo dõi tổng tiền tức thời và kiểm tra dữ
+                    liệu trước khi lưu.
+                </p>
+            </div>
+            <div class="hero-badge">
+                <span>Mẫu biểu</span>
+                <strong id="mau_so_display">01-VT</strong>
+            </div>
+        </section>
+
+        <section class="summary-strip" aria-label="Tóm tắt nhanh">
+            <article class="summary-card">
+                <span class="summary-label">Số dòng hàng</span>
+                <strong id="summaryRows">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Tổng số lượng nhập</span>
+                <strong id="summaryQuantity">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Tổng giá trị</span>
+                <strong id="summaryTotal">0 đ</strong>
+            </article>
+        </section>
+
+        <!-- Đầu phiếu: Đơn vị / Bộ phận / Mã đơn vị SDNS | Mẫu số -->
+        <section class="card header-band">
+            <div class="header-left">
+                <div class="card-heading">
+                    <h2>1. Thông tin đơn vị</h2>
+                    <p>Nhập thông tin tổ chức lập phiếu để thể hiện đúng biểu mẫu.</p>
+                </div>
+                <div class="form-row">
+                    <label class="inline">
+                        <span class="lbl">Đơn vị:</span>
+                        <input type="text" id="don_vi" placeholder="Tên cơ quan/doanh nghiệp lập phiếu" />
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="inline">
+                        <span class="lbl">Bộ phận:</span>
+                        <input type="text" id="bo_phan" placeholder="Phòng ban thực hiện nhập kho" />
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="inline">
+                        <span class="lbl">Mã đơn vị SDNS:</span>
+                        <input type="text" id="ma_don_vi_sdns" placeholder="Mã đơn vị sử dụng ngân sách" />
+                    </label>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="mau-so">Mẫu số: <strong>01-VT</strong></div>
+                <div class="mau-note">(Ban hành theo Thông tư số 200/2014/TT-BTC<br />ngày 22/12/2014 của Bộ Tài chính)</div>
+            </div>
+        </section>
+
+        <form id="phieuNhapForm">
+            <section class="card">
+                <div class="card-heading">
+                    <h2>2. Thông tin chung của phiếu</h2>
+                    <p>Các trường quan trọng được đặt lên đầu để nhập nhanh và hạn chế thiếu dữ liệu.</p>
+                </div>
+                <div class="grid">
+                    <label>
+                        Ngày, tháng, năm
+                        <input type="date" id="ngay_nhap" required />
+                    </label>
+                    <label>
+                        Số
+                        <input type="text" id="so_phieu" placeholder="Số thứ tự của phiếu" />
+                    </label>
+                    <label>
+                        Mã phiếu (mã định danh)
+                        <input type="text" id="ma_phieu" required />
+                    </label>
+                    <label>
+                        Nợ (TK)
+                        <input type="text" id="no_tk" placeholder="VD: 152, 153..." />
+                    </label>
+                    <label>
+                        Có (TK)
+                        <input type="text" id="co_tk" placeholder="VD: 331, 111..." />
+                    </label>
+                    <label>
+                        Kho ID
+                        <input type="text" id="kho_id" list="khoOptions" placeholder="Bấm để chọn kho từ danh sách" required />
+                        <small id="khoHelpText" class="field-help">Bấm vào ô để tải danh sách kho.</small>
+                        <div class="inline-actions">
+                            <button type="button" id="quickAddKhoBtn" class="secondary-btn">+ Thêm kho nhanh</button>
+                        </div>
+                        <datalist id="khoOptions"></datalist>
+                    </label>
+                    <label>
+                        Người tạo
+                        <input type="text" id="nguoi_tao" />
+                    </label>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-heading">
+                    <h2>3. Thông tin giao dịch nhập kho</h2>
+                    <p>Điền nguồn chứng từ, người giao hàng và nơi nhập để đối chiếu dễ hơn.</p>
+                </div>
+                <div class="grid">
+                    <label>
+                        Họ và tên người giao hàng
+                        <input type="text" id="ho_ten_nguoi_giao"
+                            placeholder="Người trực tiếp mang hàng đến nhập kho" />
+                    </label>
+                    <label>
+                        Địa chỉ (bộ phận)
+                        <input type="text" id="dia_chi_bo_phan" placeholder="Nơi làm việc/đơn vị của người giao" />
+                    </label>
+                </div>
+
+                <fieldset class="fieldset">
+                    <legend>Theo chứng từ gốc</legend>
+                    <div class="grid">
+                        <label>
+                            Loại chứng từ (Theo...)
+                            <input type="text" id="theo_chung_tu_loai"
+                                placeholder="VD: Hóa đơn, Hợp đồng, Quyết định" />
+                        </label>
+                        <label>
+                            Số chứng từ
+                            <input type="text" id="theo_chung_tu_so" placeholder="Số ..." />
+                        </label>
+                        <label>
+                            Ngày chứng từ
+                            <input type="date" id="theo_chung_tu_ngay" />
+                        </label>
+                        <label>
+                            Của (đơn vị)
+                            <input type="text" id="theo_chung_tu_cua" placeholder="Của ..." />
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="grid">
+                    <label>
+                        Xuất tại kho
+                        <input type="text" id="xuat_tai_kho" placeholder="Tên kho xuất (nếu là chuyển kho nội bộ)" />
+                    </label>
+                    <label>
+                        Địa điểm nhập
+                        <input type="text" id="dia_diem" placeholder="Nơi nhập hàng" />
+                    </label>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-header">
+                    <div class="card-heading compact">
+                        <h2>4. Danh sách hàng hóa nhập kho</h2>
+                        <p>Bảng tự tính thành tiền theo số lượng thực nhập và đơn giá.</p>
+                    </div>
+                    <button type="button" id="addRowBtn">+ Thêm dòng hàng</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="chiTietTable" class="c21-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="col-stt">A<br /><small>Số TT</small></th>
+                                <th rowspan="2" class="col-name">B<br /><small>Tên, nhãn hiệu, quy cách, phẩm chất vật
+                                        tư, sản phẩm, hàng hóa</small></th>
+                                <th rowspan="2" class="col-maso">C<br /><small>Mã số</small></th>
+                                <th rowspan="2" class="col-dvt">D<br /><small>Đơn vị tính</small></th>
+                                <th colspan="2" class="col-group">Số lượng</th>
+                                <th rowspan="2" class="col-price">3<br /><small>Đơn giá</small></th>
+                                <th rowspan="2" class="col-total">4<br /><small>Thành tiền</small></th>
+                                <th rowspan="2" class="col-ref"><small>Sản phẩm ID</small></th>
+                                <th rowspan="2" class="col-action"><small>Thao tác</small></th>
+                            </tr>
+                            <tr>
+                                <th class="col-qty">1<br /><small>Theo chứng từ</small></th>
+                                <th class="col-qty">2<br /><small>Thực nhập</small></th>
+                            </tr>
+                        </thead>
+                        <tbody id="chiTietBody"></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="7" class="sum-label"><strong>Cộng</strong></td>
+                                <td class="sum-value"><span id="tongGiaTri">0</span></td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-heading">
+                    <h2>5. Hoàn tất phiếu</h2>
+                    <p>Tổng tiền bằng chữ sẽ tự cập nhật, bạn chỉ cần chỉnh tay khi cần.</p>
+                </div>
+                <div class="grid">
+                    <label class="full">
+                        Tổng số tiền (viết bằng chữ)
+                        <input type="text" id="tong_tien_bang_chu"
+                            placeholder="Sẽ tự động điền khi bảng chi tiết thay đổi" />
+                    </label>
+                    <label>
+                        Số chứng từ gốc kèm theo
+                        <input type="number" min="0" id="so_chung_tu_goc_kem_theo" placeholder="VD: 2" />
+                    </label>
+                    <label>
+                        Ngày, tháng, năm hoàn tất
+                        <input type="date" id="ngay_hoan_tat" />
+                    </label>
+                </div>
+            </section>
+
+            <div class="actions card">
+                <div>
+                    <strong>Sẵn sàng lưu phiếu</strong>
+                    <p class="actions-note" id="formModeText">Kiểm tra lại danh sách hàng hóa và các trường bắt buộc trước khi gửi.</p>
+                </div>
+                <div class="action-buttons">
+                    <button type="button" id="cancelEditBtn" class="secondary-btn">Hủy sửa</button>
+                    <button type="button" id="scrollTopBtn" class="secondary-btn">Lên đầu trang</button>
+                    <button type="submit" id="submitBtn">Lưu phiếu nhập</button>
+                </div>
+            </div>
+
+            <section class="card">
+                <div class="card-heading compact">
+                    <h2>Kết quả gửi dữ liệu</h2>
+                    <p id="resultStatus">Chưa thực hiện thao tác lưu.</p>
+                </div>
+                <p id="resultBox" class="result-box">Chưa có dữ liệu phản hồi.</p>
+            </section>
+        </form>
+
+        <datalist id="sanPhamOptions"></datalist>
+
+
+
+        <section class="card">
+            <div class="section-header">
+                <div class="card-heading compact">
+                    <h2>Danh sách phiếu nhập</h2>
+                    <p>Sắp xếp theo ngày nhập (`ngay_nhap`).</p>
+                </div>
+                <button type="button" id="loadPhieuNhapBtn" class="secondary-btn">Tải danh sách</button>
+            </div>
+            <ul id="phieuNhapList" class="phieu-list" aria-label="Danh sách phiếu nhập"></ul>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="/app.js"></script>
+</body>
+
+</html>

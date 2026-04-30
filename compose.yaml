@@ -1,0 +1,10 @@
+services:
+  khomanagementsystem:
+    image: khomanagementsystem
+    build:
+      context: webapp
+      dockerfile: ./Dockerfile
+    environment:
+      NODE_ENV: production
+    ports:
+      - 3000:3000
